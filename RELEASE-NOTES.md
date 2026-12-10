@@ -3,6 +3,14 @@
 最新版本在前。
 
 =========================================================================
+未发布（Unreleased）
+
+【修复】build.sh 默认启用 -Pdist，修复按指导构建产出瘦 jar（非 fat 包）、部署报 NoClassDefFoundError（com/obs/services/...）的问题
+【修复】移除仅内网可解析的 fuxicov 覆盖率插件，默认 hadoop.version 改为公共版本 3.1.1，外部用户可直接从 Maven 中央仓库构建 fat jar
+【优化】重写 hadoop-huaweicloud/README.md 构建说明（中英）：环境要求、build.sh 用法、fat/瘦 jar 区分与 -Pdist 要求；修正 Hadoop 版本描述（当前代码支持 3.x，已验证 3.1.1/3.3.1；Hadoop 2.x 使用 release/ 中 53.8 系列 jar）
+【优化】版本历史由 README 合并至本文件；根 README 增加仓库结构与快速开始
+
+=========================================================================
 Version 3.1.1.54.5
 ```
 【特性】支持各个接口的耗时、操作类型、userName、endpoint等请求信息
