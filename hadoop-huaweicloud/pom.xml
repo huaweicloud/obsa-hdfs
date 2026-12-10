@@ -28,7 +28,9 @@
   <properties>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <file.encoding>UTF-8</file.encoding>
-    <hadoop.version>3.1.1-hw-ei-310012</hadoop.version>
+    <!-- Public Hadoop version on Maven Central, so the project builds out of the box.
+         For other Hadoop versions (2.8.x+): -Dhadoop.version=x.x.x -Dhadoop.plat.version=x.x.x -->
+    <hadoop.version>3.1.1</hadoop.version>
     <esdk.version>3.24.12</esdk.version>
     <hadoop.plat.version>3.1.1</hadoop.plat.version>
     <obsa.version>54.5</obsa.version>
@@ -194,33 +196,6 @@
         <groupId>org.codehaus.mojo</groupId>
         <artifactId>versions-maven-plugin</artifactId>
         <version>2.8.1</version>
-      </plugin>
-      <plugin>
-        <groupId>com.huawei.fuxi</groupId>
-        <artifactId>fuxicov-maven-plugin</artifactId>
-        <version>1.0.9-SNAPSHOT</version>
-        <executions>
-          <!--覆盖报告插桩部分-->
-          <execution>
-            <goals>
-              <goal>prepare-agent</goal>
-            </goals>
-            <configuration>
-              <!--include表示采集覆盖率的包的范围，可配置多条-->
-              <includes>
-                <include>com.huawei.*</include>
-              </includes>
-            </configuration>
-          </execution>
-          <!--覆盖报告生成部分，其中test表示在maven测试阶段后生成报告，有一些项目可能是verify阶段-->
-          <execution>
-            <id>report</id>
-            <phase>test</phase>
-            <goals>
-              <goal>report</goal>
-            </goals>
-          </execution>
-        </executions>
       </plugin>
     </plugins>
   </build>

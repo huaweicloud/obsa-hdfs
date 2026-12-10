@@ -1,9 +1,26 @@
-示例：mvn clean install -Pdist -Dhadoop.plat.version=3.1.1 -Dhadoop.version=3.1.1 -Dmaven.test.skip=true
+## 编译打包
 
-Pdist：将hadoop-obs依赖的obs java sdk以及okttp等依赖进行了shade，编译部署安装使用
-Dhadoop.version：定义了依赖的hadoop版本，目前仅支持依赖hadoop-2.8.x及以上版本
-Dhadoop.plat.version：定义了jar的命名规范，和-Dhadoop.version保持一致即可
-jar包命名规范：hadoop-huaweicloud-x.x.x-hw-y.jar包含义：前三位x.x.x为依赖的hadoop版本；最后一位y为hadoop-obs版本，例如：hadoop-huaweicloud-3.1.1-hw-45.jar，3.1.1是配套的hadoop版本，45是hadoop-obs的版本
+推荐直接使用 build.sh（默认生成 fat jar）：
+```
+./build.sh
+```
+适配其他 Hadoop 版本（2.8.x 及以上）：
+```
+./build.sh -Dhadoop.version=2.8.3 -Dhadoop.plat.version=2.8.3
+```
+等价的手工命令：
+```
+mvn clean package -Pdist -Dhadoop.plat.version=3.1.1 -Dhadoop.version=3.1.1 -Dmaven.test.skip=true
+```
+
+**注意：必须带 -Pdist 才会执行 shade 生成 fat jar。** 不带 -Pdist 时，target 下只有瘦 jar（仅含 OBSA 自身类，约几百 KB），依赖被单独拷贝到 target/lib；只部署瘦 jar 会报 NoClassDefFoundError（com/obs/services/...）。
+产物：target/hadoop-huaweicloud-&lt;hadoop.plat.version&gt;-hw-&lt;obsa.version&gt;.jar（fat jar，约 8~9 MB，内含 OBS SDK 及已 relocate 的 okhttp/okio/jackson）。
+
+参数说明：
+- Pdist：将hadoop-obs依赖的obs java sdk（esdk-obs-java-bundle，内含已relocate的okhttp/okio等）以及jackson进行了shade，编译部署安装使用
+- Dhadoop.version：定义了依赖的hadoop版本，目前仅支持依赖hadoop-2.8.x及以上版本（默认3.1.1，Maven中央仓库公共版本）
+- Dhadoop.plat.version：定义了jar的命名规范，和-Dhadoop.version保持一致即可
+- jar包命名规范：hadoop-huaweicloud-x.x.x-hw-y.jar包含义：前三位x.x.x为依赖的hadoop版本；最后一位y为hadoop-obs版本，例如：hadoop-huaweicloud-3.1.1-hw-45.jar，3.1.1是配套的hadoop版本，45是hadoop-obs的版本
 =========================================================================
 Version 3.1.1.54.5
 ```
@@ -464,10 +481,26 @@ Version 2.8.3.19/2.7.2.19
 
 ------
 
-Example: mvn clean install -Pdist -Dhadoop.plat.version=3.1.1 -Dhadoop.version=3.1.1 -Dmaven.test.skip=true
+## Build
 
-Pdist: Shades the dependencies such as obs java sdk and okttp on which hadoop-obs depends for compilation, deployment, and installation.
-Dhadoop.version: defines the dependent Hadoop version. Currently, only hadoop-2.8.x and later versions are supported.
+Recommended: run build.sh (produces the fat jar by default):
+```
+./build.sh
+```
+For other Hadoop versions (2.8.x and later):
+```
+./build.sh -Dhadoop.version=2.8.3 -Dhadoop.plat.version=2.8.3
+```
+Equivalent manual command:
+```
+mvn clean package -Pdist -Dhadoop.plat.version=3.1.1 -Dhadoop.version=3.1.1 -Dmaven.test.skip=true
+```
+
+**NOTE: -Pdist is required to produce the fat jar.** Without -Pdist, target/ contains only a thin jar (OBSA classes only, a few hundred KB) and the dependencies are copied separately to target/lib; deploying the thin jar alone fails with NoClassDefFoundError (com/obs/services/...).
+Artifact: target/hadoop-huaweicloud-&lt;hadoop.plat.version&gt;-hw-&lt;obsa.version&gt;.jar (fat jar, ~8-9 MB, containing the OBS SDK and the relocated okhttp/okio/jackson).
+
+Pdist: Shades the dependencies such as the OBS Java SDK (esdk-obs-java-bundle, which already relocates okhttp/okio internally) and jackson on which hadoop-obs depends for compilation, deployment, and installation.
+Dhadoop.version: defines the dependent Hadoop version. Currently, only hadoop-2.8.x and later versions are supported. Defaults to 3.1.1 (the public version on Maven Central).
 Dhadoop.plat.version: defines the jar naming rule. The value must be the same as that of -Dhadoop.version.
 The JAR package name format is hadoop-huaweicloud-x.x.x-hw-y.jar. The first three characters x.x.x indicate the dependent Hadoop version. The last y indicates the hadoop-obs version, for example, hadoop-huaweicloud-3.1.1-hw-45.jar. 3.1.1 indicates the matching Hadoop version, and 45 indicates the hadoop-obs version.
 
