@@ -29,7 +29,7 @@
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <file.encoding>UTF-8</file.encoding>
     <!-- Public Hadoop version on Maven Central, so the project builds out of the box.
-         For other Hadoop versions (2.8.x+): -Dhadoop.version=x.x.x -Dhadoop.plat.version=x.x.x -->
+         For other Hadoop 3.x versions: -Dhadoop.version=x.x.x -Dhadoop.plat.version=x.x.x -->
     <hadoop.version>3.1.1</hadoop.version>
     <esdk.version>3.24.12</esdk.version>
     <hadoop.plat.version>3.1.1</hadoop.plat.version>
