@@ -30,7 +30,7 @@
     <file.encoding>UTF-8</file.encoding>
     <!-- Public Hadoop version on Maven Central, so the project builds out of the box.
          For other Hadoop 3.x versions: -Dhadoop.version=x.x.x -Dhadoop.plat.version=x.x.x -->
-    <hadoop.version>3.1.1</hadoop.version>
+    <hadoop.version>3.4.0</hadoop.version>
     <esdk.version>3.24.12</esdk.version>
     <hadoop.plat.version>3.1.1</hadoop.plat.version>
     <obsa.version>54.5</obsa.version>
