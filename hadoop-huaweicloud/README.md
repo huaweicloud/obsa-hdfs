@@ -51,7 +51,7 @@ jar 包命名规范：`hadoop-huaweicloud-x.x.x-hw-y.jar`，前三位 x.x.x 为�
 
 ## 版本历史
 
-见仓库根目录 [RELEASE-NOTES.md](../RELEASE-NOTES.md)。
+见仓库根目录 [CHANGELOG.md](../CHANGELOG.md)。
 
 -----
 
@@ -84,4 +84,4 @@ mvn clean package -Pdist -Dhadoop.plat.version=3.1.1 -Dhadoop.version=3.1.1 -Dma
 
 Jar naming: `hadoop-huaweicloud-x.x.x-hw-y.jar`, where x.x.x is the matching Hadoop version and y is the hadoop-obs version, e.g. `hadoop-huaweicloud-3.1.1-hw-45.jar`.
 
-Prebuilt fat jars: [release/](../release/). Usage guide: [OBSA-HDFS User Guide (PDF)](../release/doc/对象存储服务OBSA-HDFS使用指南.pdf). Version history: [RELEASE-NOTES.md](../RELEASE-NOTES.md).
+Prebuilt fat jars: [release/](../release/). Usage guide: [OBSA-HDFS User Guide (PDF)](../release/doc/对象存储服务OBSA-HDFS使用指南.pdf). Version history: [CHANGELOG.md](../CHANGELOG.md).

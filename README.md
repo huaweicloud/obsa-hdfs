@@ -13,7 +13,7 @@ obsa-hdfs/
 ├── hadoop-huaweicloud/    OBSA-HDFS 源码、构建脚本与说明
 ├── release/               预编译 fat jar 与使用指南（doc/）
 ├── flink-release/         flink-obs 预编译 jar
-├── RELEASE-NOTES.md       OBSA-HDFS 版本历史
+├── CHANGELOG.md           OBSA-HDFS 版本历史
 └── README.md
 ```
 
